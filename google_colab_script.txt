@@ -1,0 +1,76 @@
+Step : A
+ !pip install colab-xterm
+ %load_ext colabxterm
+ %xterm
+--------------------------
+Step : B
+ apt install screen
+ apt install zstd
+ screen
+
+Ctrl + a
+n
+→ go to next screen window
+
+
+Ctrl + a
+then:
+p
+→ go to previous window
+
+
+To see all screen windows
+Press:
+Ctrl + a
+then:
+"
+
+-------------------------------------------
+Tailscale set up click on  +Code cell in top right side. then add below commands.
+
+!curl -fsSL https://tailscale.com/install.sh | sh
+!nohup tailscaled --tun=userspace-networking --state=/tmp/tailscaled.state &
+import time
+time.sleep(3)
+!tailscale up --reset
+
+--------------------------------------------
+Ollama server setup. These below commands are used to setup tailscale ip can catch this ollama server in runtime.
+
+!ps aux | grep ollama
+!pkill -f ollama
+!OLLAMA_HOST=0.0.0.0:11434 ollama serve
+
+-------------------------------------------
+
+Vs Code ( Continue agent config.yaml )
+
+
+name: Google colab Tailscale Config
+version: 1.0.0
+schema: v1
+models:
+  - name: Google colab 4b
+    provider: ollama
+    model: gemma4:e4b
+    apiBase: http://100.74.156.66:11434
+    roles:
+      - chat
+      - edit
+      - apply
+      - autocomplete
+  - name: colab gemmaLatest
+    provider: ollama
+    model: gemma4:latest
+    apiBase: http://100.74.156.66:11434
+    roles:
+      - chat
+      - edit
+      - apply
+      - autocomplete
+
+
+Note : Here Vs code "Continue" agent code apiBase Ip address you need to add you tailscale google colab machine Ip dont forgot it.
+And also "model" name need to match you google colab ollama list model name.Then click on save they try "contine" agent query.
+
+
